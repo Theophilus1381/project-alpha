@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEBBIE GREAT | Fashion brand</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #eae6da;
+      color: #5c4c4c;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: auto;
+      padding: 1rem;
+      background: #ffffffe7;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e7b844;
+      font-weight: bold;
+      font-size: 1.3rem;
+    }
+
+    .logo img {
+      width: 45px;
+      height: 45px;
+      filter: brightness(1.3) contrast(1.2);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00bcd4;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      margin-top: 40px;
+      background: rgba(30, 30, 30, 0.975);
+      padding: 32px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+      text-align: center;
+    }
+
+    .hero-content h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .hero-content h2 span {
+      color: goldenrod;
+    }
+
+    .hero-content p {
+      margin: 0 0 16px 0;
+      max-width: 480px;
+      margin-inline: auto;
+      color: #e0e0e0;
+    }
+
+    /* ✅ Glowing responsive button */
+    .hero-content .btn {
+      background: rgb(224, 185, 85);
+      padding: 0.8rem 1.8rem;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-block;
+      text-decoration: none;
+      box-shadow: 0 0 10px rgba(224, 185, 85, 0.5);
+    }
+
+    .hero-content .btn:hover {
+      background: goldenrod;
+      color: #fff;
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(218, 165, 32, 0.8);
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 280px;
+      text-align: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      background-color: #0097a7;
+      object-fit: contain;
+    }
+
+    /* PORTFOLIO */
+    .portfolio {
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+
+    /* 🔥 SLIDER STYLES */
+    .portfolio-slider {
+      position: relative;
+      max-width: 900px;
+      margin: 2rem auto;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      height: 450px; /* ensures container has height */
+    }
+
+    .portfolio-slides {
+      position: relative;
+      height: 100%; /* fill container */
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    /* Dots */
+    .dots {
+      text-align: center;
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      z-index: 10;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 6px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.3s;
+    }
+
+    .dot.active {
+      background-color: #717171;
+    }
+
+    /* Buttons below slider */
+    .slider-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .slider-buttons .prev,
+    .slider-buttons .next {
+      background: #00bcd4;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .slider-buttons .prev:hover,
+    .slider-buttons .next:hover {
+      background: #0097a7;
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-slider {
+        height: 280px;
+      }
+      .slide {
+        height: 280px;
+      }
+    }
+
+    /* CONTACT */
+    .contact {
+      background: #f1f1f1;
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+
+    .contact form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact input, .contact textarea {
+      padding: 1rem;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .contact button {
+      background: #00bcd4;
+      color: white;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact button:hover {
+      background: #0097a7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #eae89b;
+      color: #333;
+      font-weight: bold;
+    }
+
+    /* Chatbot */
+#chatbot-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff007a;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 999;
+}
+#chatbot-box {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 320px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 999;
+}
+#chatbot-header {
+    background: #ff007a;
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+}
+#chatbot-messages {
+    padding: 10px;
+    height: 250px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+#chatbot-input {
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+#chatbot-input input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+#chatbot-input button {
+    background: #ff007a;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+  </style>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">
+        <img src="img/WhatsApp_Image_2025-11-08_at_15.26.09_6fcaabb8-removebg-preview.png" alt="Debbie Great Logo">
+        Debbie Great
+      </h1>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>Hello, I'm <span>Debbie Great</span></h2>
+      <p>A passionate fashion designer with a love for timeless elegance.
+      Every piece I create tells a story of confidence and beauty.
+      I blend creativity with modern trends to craft designs that stand out.
+      For me, fashion isn’t just clothing — it’s self-expression in motion.
+      From sketch to stitch, I bring dreams to life through fabric.
+      Welcome to my world of style, art, and inspiration.</p>
+      <a href="#contact" class="btn">Hire Me</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="img/download__9_-removebg-preview.png" alt="Debbie Great">
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO SECTION WITH SLIDES ===== -->
+  <section id="portfolio" class="portfolio">
+    <h2>My Work</h2>
+
+    <div class="portfolio-slider">
+      <div class="portfolio-slides">
+        <img src="img/1d2e6db76b04bbf0002bd643509fa584.jpg" alt="Project 1" class="slide active">
+        <img src="img/44b5cdc5bab78655aca6123caad903b7.jpg" alt="Project 2" class="slide">
+        <img src="img/96b84d79548e7a6e58191ef588f26e0e.jpg" alt="Project 3" class="slide">
+      </div>
+
+      <!-- Dots -->
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- Buttons below slider -->
+    <div class="slider-buttons">
+      <button class="prev">Prev</button>
+      <button class="next">Next</button>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm" action="https://formspree.io/f/xdkydlvg" method="POST">
+  <input type="text" name="name" placeholder="Your Name" required>
+  <input type="email" name="email" placeholder="Your Email" required>
+  <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+  <button type="submit" class="btn">Send Message</button>
+</form>
+
+  </section>
+
+  <footer>
+    <p>© 202 Debbie Great. Designed by ALTIMATE DEBBIE.</p>
+  </footer>
+
+  <script>
+    // Contact form validation
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      if (name === "" || email === "" || message === "") {
+        alert("Please fill in all fields!");
+        return;
+      }
+      alert("Thanks for reaching out, " + name + "! Your message has been sent successfully.");
+      this.reset();
+    });
+
+    // ===== Slider Script =====
+    let slides = document.querySelectorAll(".slide");
+    let dots = document.querySelectorAll(".dot");
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.remove("active");
+        dots[i].classList.remove("active");
+      });
+      slides[index].classList.add("active");
+      dots[index].classList.add("active");
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      showSlide(current);
+    }
+
+    function prevSlide() {
+      current = (current - 1 + slides.length) % slides.length;
+      showSlide(current);
+    }
+
+    // Auto-slide every 30 seconds
+    let slideInterval = setInterval(nextSlide, 30000);
+
+    // Buttons event listeners
+    document.querySelector(".next").addEventListener("click", () => {
+      nextSlide();
+      resetInterval();
+    });
+
+    document.querySelector(".prev").addEventListener("click", () => {
+      prevSlide();
+      resetInterval();
+    });
+
+    // Dots event listeners
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        current = i;
+        showSlide(current);
+        resetInterval();
+      });
+    });
+
+    // Reset interval after manual navigation
+    function resetInterval() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 30000);
+    }
+
+    // Initialize first slide
+    showSlide(current);
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+  const name = this.name.value.trim();
+  const email = this.email.value.trim();
+  const message = this.message.value.trim();
+
+  if (name === "" || email === "" || message === "") {
+    e.preventDefault(); // prevent submission if empty
+    alert("Please fill in all fields!");
+    return;
+  }
+
+  alert("Thanks for reaching out, " + name + "! Your message has been sent successfully.");
+});
+
+
+  </script>
+</body>
+</html>
